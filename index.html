@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="CivicLens - report civic issues like potholes, garbage and water leaks, and track them until they are fixed.">
+  <title>CivicLens - Civic Issue Reporting</title>
+  <link rel="icon" href="images/logo.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- ===== Top bar ===== -->
+  <header class="site-header">
+    <div class="inner">
+      <a class="brand" href="index.html">
+        <img class="brand-logo" src="images/logo.svg" alt="" width="38" height="38">
+        <span class="brand-word">Civic<b>Lens</b></span>
+      </a>
+      <nav class="site-nav" aria-label="Main">
+        <a href="#how" class="nav-link hide-sm">How it works</a>
+        <a href="#recent" class="nav-link hide-sm">Recently fixed</a>
+        <a href="#login" class="btn btn-primary btn-sm" id="headerLogin">Log in</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- ===== Hero + login/register card ===== -->
+    <section class="hero" id="login">
+      <div class="hero-inner">
+        <div>
+          <span class="eyebrow anim-up" style="--d:0s"><i data-icon="map" data-size="16"></i> Rawalpindi · Islamabad · Lahore · Karachi · Peshawar</span>
+          <h1 class="anim-up" style="--d:.08s">See a problem in your city? <span>Report it. Track it. Get it fixed.</span></h1>
+          <p class="hero-lead anim-up" style="--d:.16s">CivicLens connects citizens, the city admin and field officers in one place. Snap a photo of a pothole, garbage pile or water leak, and follow every step until it is resolved.</p>
+
+          <div class="hero-stats anim-up" style="--d:.24s" aria-label="Live numbers">
+            <div><strong id="statTotal">0</strong><span>Issues reported</span></div>
+            <div><strong id="statResolved">0</strong><span>Issues resolved</span></div>
+            <div><strong id="statSupport">0</strong><span>Citizen supports</span></div>
+          </div>
+
+          <div class="hero-roles anim-up" style="--d:.32s">
+            <div><strong><i data-icon="user" data-size="16"></i> Citizens</strong><p>Report issues, support others and follow progress.</p></div>
+            <div><strong><i data-icon="badge" data-size="16"></i> Admin</strong><p>Reviews reports and assigns the right officer.</p></div>
+            <div><strong><i data-icon="check" data-size="16"></i> Officers</strong><p>Fix the issue and post updates with photos.</p></div>
+          </div>
+        </div>
+
+        <!-- Login / Register card -->
+        <div class="auth-card anim-card">
+          <div id="sessionNote" class="form-msg info" hidden></div>
+
+          <div class="tabs" role="tablist">
+            <button class="tab active" role="tab" id="tabLogin" aria-selected="true" aria-controls="loginPanel">Log in</button>
+            <button class="tab" role="tab" id="tabRegister" aria-selected="false" aria-controls="registerPanel">Create account</button>
+          </div>
+
+          <!-- Login form -->
+          <div id="loginPanel" role="tabpanel" aria-labelledby="tabLogin">
+            <h2>Welcome back</h2>
+            <p class="sub">Log in and we will take you to your portal.</p>
+            <form id="loginForm" novalidate>
+              <div class="form-msg" id="loginMsg" hidden></div>
+              <label class="field"><span>Username</span>
+                <input id="loginUser" autocomplete="username" placeholder="e.g. citizen1" required>
+              </label>
+              <label class="field"><span>Password</span>
+                <span class="password-wrap">
+                  <input id="loginPass" type="password" autocomplete="current-password" placeholder="Your password" required>
+                  <button type="button" class="password-toggle" data-toggle="loginPass">Show</button>
+                </span>
+              </label>
+              <button class="btn btn-primary btn-block" type="submit">Log in</button>
+            </form>
+
+            <!-- Demo logins: click one to fill the form -->
+            <div class="demo-box">
+              <h3>Demo logins <span class="muted small" style="text-transform:none;letter-spacing:0">click to use</span></h3>
+              <div class="demo-list" id="demoList"></div>
+            </div>
+          </div>
+
+          <!-- Register form (citizens only) -->
+          <div id="registerPanel" role="tabpanel" aria-labelledby="tabRegister" hidden>
+            <h2>Create a citizen account</h2>
+            <p class="sub">Officers and admins are added by the city admin.</p>
+            <form id="registerForm" novalidate>
+              <div class="form-msg" id="registerMsg" hidden></div>
+              <div class="form-grid">
+                <label class="field full"><span>Full name <em>*</em></span>
+                  <input id="regName" autocomplete="name" maxlength="50" required>
+                </label>
+                <label class="field"><span>Username <em>*</em></span>
+                  <input id="regUser" autocomplete="username" maxlength="20" required>
+                </label>
+                <label class="field"><span>City <em>*</em></span>
+                  <select id="regCity" required></select>
+                </label>
+                <label class="field"><span>Phone <em>*</em></span>
+                  <input id="regPhone" type="tel" autocomplete="tel" placeholder="03xx-xxxxxxx" maxlength="15" required>
+                </label>
+                <label class="field"><span>Email</span>
+                  <input id="regEmail" type="email" autocomplete="email" placeholder="optional">
+                </label>
+                <label class="field"><span>Password <em>*</em></span>
+                  <input id="regPass" type="password" autocomplete="new-password" required>
+                  <small>6+ characters, letters and numbers</small>
+                </label>
+                <label class="field"><span>Confirm password <em>*</em></span>
+                  <input id="regPass2" type="password" autocomplete="new-password" required>
+                </label>
+              </div>
+              <button class="btn btn-primary btn-block" type="submit">Create account</button>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== How it works ===== -->
+    <section class="band band-white" id="how"><div class="section">
+      <div class="section-head reveal">
+        <h2>How CivicLens works</h2>
+        <p>Three portals, one shared record. Everyone sees the same report as it moves from Pending to Resolved.</p>
+      </div>
+      <div class="steps">
+        <div class="step reveal" style="--d:0.00s"><span class="step-no">01</span><div class="step-icon"><i data-icon="camera" data-size="22"></i></div><h3>Citizen reports</h3><p>Add a title, category, location and a photo. Duplicate photos of the same issue become support instead of new reports.</p></div>
+        <div class="step reveal" style="--d:0.10s"><span class="step-no">02</span><div class="step-icon"><i data-icon="badge" data-size="22"></i></div><h3>Admin assigns</h3><p>The admin reviews new reports and assigns an officer from the right department and city.</p></div>
+        <div class="step reveal" style="--d:0.20s"><span class="step-no">03</span><div class="step-icon"><i data-icon="play" data-size="22"></i></div><h3>Officer works</h3><p>The officer accepts the job, posts public updates and uploads an after-work photo.</p></div>
+        <div class="step reveal" style="--d:0.30s"><span class="step-no">04</span><div class="step-icon"><i data-icon="check" data-size="22"></i></div><h3>Everyone is updated</h3><p>Each status change is saved in the history and the citizen gets a notification.</p></div>
+      </div>
+    </div></section>
+
+    <!-- ===== Recently resolved (real reports from the data) ===== -->
+    <section class="band band-soft" id="recent"><div class="section">
+      <div class="section-head reveal">
+        <h2>Recently fixed</h2>
+        <p>Real reports from the community that officers have resolved.</p>
+      </div>
+      <div class="recent-strip" id="recentList"></div>
+    </div></section>
+
+    <!-- ===== Call to action band ===== -->
+    <section class="band band-cta">
+      <div class="section cta reveal">
+        <div><h2>Spotted something broken on your street?</h2><p>It takes less than a minute to report it, and you can follow it until it is fixed.</p></div>
+        <a class="btn btn-light" href="#login" id="ctaRegister">Create a free account <i data-icon="arrow" data-size="18"></i></a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <a class="brand" href="index.html"><img class="brand-logo" src="images/logo.svg" alt="" width="38" height="38"><span class="brand-word">Civic<b>Lens</b></span></a>
+        <p>See it. Report it. Get it fixed. One shared record for citizens, the city admin and field officers.</p>
+      </div>
+      <nav class="footer-links" aria-label="Footer">
+        <strong>Explore</strong>
+        <a href="#how">How it works</a>
+        <a href="#recent">Recently fixed</a>
+        <a href="#login">Log in or register</a>
+      </nav>
+      <div class="footer-links">
+        <strong>Cities</strong>
+        <span>Rawalpindi · Islamabad</span>
+        <span>Lahore · Karachi · Peshawar</span>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>&copy; <span id="year"></span> CivicLens &mdash; AICT Lab project. Data is stored only in this browser.</span>
+      <button class="link-btn" id="resetBtn">Reset demo data</button>
+    </div>
+  </footer>
+
+  <script src="js/data.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/ui.js"></script>
+  <script>
+    /* =================================================================
+       Landing page script: stats, demo logins, login + register forms.
+       ================================================================= */
+
+    // Demo accounts shown in the "Demo logins" box.
+    const DEMO_ACCOUNTS = [
+      { role: "admin", username: "admin", password: "Admin@123", note: "City admin" },
+      { role: "officer", username: "officer1", password: "Officer@123", note: "Roads · Rawalpindi" },
+      { role: "officer", username: "officer2", password: "Officer@123", note: "Water · Islamabad" },
+      { role: "citizen", username: "citizen1", password: "User@123", note: "Rawalpindi" },
+      { role: "citizen", username: "citizen2", password: "User@123", note: "Lahore" }
+    ];
+
+    // Show live totals from the shared data.
+    function renderStats() {
+      const reports = getReports();
+      countUp($("statTotal"), reports.length);
+      countUp($("statResolved"), reports.filter(function (r) { return r.status === "Resolved"; }).length);
+      countUp($("statSupport"), reports.reduce(function (sum, r) { return sum + (r.supporterCount || 0); }, 0));
+    }
+
+    // Show the four most recently resolved reports.
+    function renderRecent() {
+      const resolved = getReports().filter(function (r) { return r.status === "Resolved"; })
+        .sort(function (a, b) { return new Date(b.updatedAt) - new Date(a.updatedAt); }).slice(0, 4);
+      $("recentList").innerHTML = resolved.length ? resolved.map(function (r) {
+        return reportCard(Object.assign({}, r, { image: r.afterImage || r.image }));
+      }).join("").replace(/class="report-card"/g, 'class="report-card reveal"') : emptyState("Nothing resolved yet", "Resolved reports will appear here.");
+      // On the public page, clicking a card just takes you to the login form.
+      $("recentList").querySelectorAll("[data-open]").forEach(function (el) {
+        el.addEventListener("click", function () { $("login").scrollIntoView({ behavior: "smooth" }); $("loginUser").focus(); });
+      });
+    }
+
+    // Build the clickable demo login buttons.
+    function renderDemoLogins() {
+      $("demoList").innerHTML = DEMO_ACCOUNTS.map(function (a, i) {
+        return '<button type="button" class="demo-item" data-demo="' + i + '">' +
+          '<span class="demo-role ' + a.role + '">' + a.role + "</span>" +
+          "<span><code>" + a.username + "</code> / <code>" + a.password + "</code></span>" +
+          '<span class="muted">' + a.note + "</span></button>";
+      }).join("");
+      $("demoList").querySelectorAll("[data-demo]").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          const account = DEMO_ACCOUNTS[Number(btn.getAttribute("data-demo"))];
+          $("loginUser").value = account.username;
+          $("loginPass").value = account.password;
+          $("loginForm").requestSubmit();
+        });
+      });
+    }
+
+    // Switch between the Log in and Create account tabs.
+    function switchTab(showRegister) {
+      $("tabLogin").classList.toggle("active", !showRegister);
+      $("tabRegister").classList.toggle("active", showRegister);
+      $("tabLogin").setAttribute("aria-selected", String(!showRegister));
+      $("tabRegister").setAttribute("aria-selected", String(showRegister));
+      $("loginPanel").hidden = showRegister;
+      $("registerPanel").hidden = !showRegister;
+    }
+
+    // Handle the login form.
+    function handleLogin(event) {
+      event.preventDefault();
+      const username = $("loginUser").value.trim();
+      const password = $("loginPass").value;
+      if (!username || !password) { showFormMessage($("loginMsg"), "Please enter your username and password."); return; }
+      const result = login(username, password);
+      if (!result.ok) { showFormMessage($("loginMsg"), result.message); return; }
+      showFormMessage($("loginMsg"), "Welcome, " + result.user.name + "! Opening your portal...", "success");
+      setTimeout(function () { redirectByRole(result.user); }, 350);
+    }
+
+    // Handle the register form (with simple checks).
+    function handleRegister(event) {
+      event.preventDefault();
+      const msg = $("registerMsg");
+      const form = {
+        name: $("regName").value, username: $("regUser").value, city: $("regCity").value,
+        phone: $("regPhone").value, email: $("regEmail").value, password: $("regPass").value
+      };
+      if (form.name.trim().length < 3) return showFormMessage(msg, "Please enter your full name.");
+      if (!form.city) return showFormMessage(msg, "Please choose your city.");
+      if (!/^[0-9+\-\s]{10,15}$/.test(form.phone.trim())) return showFormMessage(msg, "Please enter a valid phone number, e.g. 0300-1234567.");
+      if (form.email.trim() && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(form.email.trim())) return showFormMessage(msg, "Please enter a valid email or leave it empty.");
+      if (form.password !== $("regPass2").value) return showFormMessage(msg, "The two passwords do not match.");
+      const result = registerCitizen(form);
+      if (!result.ok) return showFormMessage(msg, result.message);
+      showFormMessage(msg, "Account created! Opening your portal...", "success");
+      setTimeout(function () { redirectByRole(result.user); }, 500);
+    }
+
+    // If someone is already logged in on this tab, offer to continue.
+    function renderSessionNote() {
+      const user = getCurrentUser();
+      const note = $("sessionNote");
+      const params = new URLSearchParams(window.location.search);
+      if (user) {
+        note.hidden = false;
+        note.innerHTML = "<span>You are logged in as <strong>" + escapeHTML(user.name) + "</strong>. " +
+          '<a href="' + ROLE_PAGES[user.role] + '">Go to my portal</a> or <button class="link-btn" id="noteLogout">log out</button>.</span>';
+        $("noteLogout").addEventListener("click", function () { sessionStorage.removeItem(SESSION_KEY); note.hidden = true; });
+      } else if (params.get("reason") === "login") {
+        showFormMessage(note, "Please log in to open that page.", "info");
+      }
+    }
+
+    // Wire up password show/hide buttons.
+    function setupPasswordToggles() {
+      document.querySelectorAll("[data-toggle]").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          const input = $(btn.getAttribute("data-toggle"));
+          const show = input.type === "password";
+          input.type = show ? "text" : "password";
+          btn.textContent = show ? "Hide" : "Show";
+        });
+      });
+    }
+
+    // Start everything.
+    renderIcons();
+    fillSelect($("regCity"), getCities(), "Choose city");
+    renderStats();
+    renderRecent();
+    renderDemoLogins();
+    renderSessionNote();
+    setupPasswordToggles();
+    $("year").textContent = new Date().getFullYear();
+    initReveal();
+    // Give the sticky header a shadow once the page is scrolled.
+    window.addEventListener("scroll", function () {
+      document.querySelector(".site-header").classList.toggle("scrolled", window.scrollY > 8);
+    }, { passive: true });
+    // "Create a free account" opens the register tab.
+    $("ctaRegister").addEventListener("click", function () { switchTab(true); setTimeout(function () { $("regName").focus({ preventScroll: true }); }, 600); });
+    $("tabLogin").addEventListener("click", function () { switchTab(false); });
+    $("tabRegister").addEventListener("click", function () { switchTab(true); });
+    $("loginForm").addEventListener("submit", handleLogin);
+    $("registerForm").addEventListener("submit", handleRegister);
+    $("headerLogin").addEventListener("click", function () { setTimeout(function () { $("loginUser").focus(); }, 300); });
+    $("resetBtn").addEventListener("click", function () {
+      confirmDialog("Reset demo data?", "This deletes all reports, accounts and messages created in this browser and loads the original demo data again.", "Reset data", true)
+        .then(function (yes) {
+          if (!yes) return;
+          resetDemoData();
+          toast("Demo data has been reset.", "success");
+          renderStats(); renderRecent(); renderSessionNote(); initReveal();
+        });
+    });
+  </script>
+</body>
+</html>

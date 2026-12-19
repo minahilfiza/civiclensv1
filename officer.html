@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Officer Portal - CivicLens</title>
+  <link rel="icon" href="images/logo.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="is-loading">
+<div class="app">
+
+  <!-- ===== Sidebar menu (only what an officer needs) ===== -->
+  <aside class="sidebar" id="sidebar" aria-label="Officer menu">
+    <a class="brand" href="#dashboard"><img class="brand-logo" src="images/logo.svg" alt="" width="38" height="38"><span class="brand-word">Civic<b>Lens</b></span></a>
+    <div class="nav-caption">Officer portal</div>
+    <nav class="nav">
+      <a href="#dashboard" data-view="dashboard"><i data-icon="dashboard"></i><span class="nav-label">Dashboard</span></a>
+      <a href="#new" data-view="new"><i data-icon="inbox"></i><span class="nav-label">New Requests</span><span class="nav-badge" data-badge="new" hidden></span></a>
+      <a href="#progress" data-view="progress"><i data-icon="play"></i><span class="nav-label">In Progress</span><span class="nav-badge" data-badge="progress" hidden></span></a>
+      <a href="#resolved" data-view="resolved"><i data-icon="check"></i><span class="nav-label">Resolved</span></a>
+      <a href="#messages" data-view="messages"><i data-icon="chat"></i><span class="nav-label">Message Admin</span><span class="nav-badge" data-badge="messages" hidden></span></a>
+    </nav>
+    <div class="sidebar-foot">
+      <div class="user-box"><span class="avatar" data-user-initials></span><div><strong data-user-name></strong><span data-user-sub></span></div></div>
+      <button class="logout" data-logout><i data-icon="logout"></i>Log out</button>
+    </div>
+  </aside>
+  <div class="nav-backdrop" id="navBackdrop"></div>
+
+  <div class="main">
+    <header class="topbar">
+      <button class="icon-btn" id="menuBtn" aria-label="Open menu"><i data-icon="menu"></i></button>
+      <h1 id="pageTitle">Dashboard</h1>
+      <div class="bell-wrap">
+        <button class="icon-btn" id="bellBtn" aria-label="Notifications" aria-expanded="false"><i data-icon="bell"></i><span class="bell-count" id="bellCount" hidden></span></button>
+        <div class="bell-menu" id="bellMenu" hidden></div>
+      </div>
+      <div class="topbar-user"><span class="avatar" data-user-initials></span><span data-user-name></span></div>
+    </header>
+
+    <main class="content">
+
+      <!-- ===== Dashboard ===== -->
+      <section class="view" id="view-dashboard" hidden>
+        <div class="welcome">
+          <div><h2 id="officerWelcome">Welcome</h2><p id="officerScope"></p></div>
+          <a class="btn btn-primary" href="#new"><i data-icon="inbox"></i>Open new requests</a>
+        </div>
+        <div class="stats" id="officerStats"></div>
+        <div class="card">
+          <div class="card-head"><h2>Needs your attention</h2><p>Newest assigned and in-progress work</p></div>
+          <div class="report-list" id="attentionList"></div>
+        </div>
+      </section>
+
+      <!-- ===== New Requests ===== -->
+      <section class="view" id="view-new" hidden>
+        <div class="page-intro"><div><h2>New requests</h2><p>Assigned to you and not started yet. Grouped by category, newest first.</p></div></div>
+        <div id="newList"></div>
+      </section>
+
+      <!-- ===== In Progress ===== -->
+      <section class="view" id="view-progress" hidden>
+        <div class="page-intro"><div><h2>In progress</h2><p>Post public updates, add the after-work photo and mark the job resolved.</p></div></div>
+        <div id="progressList"></div>
+      </section>
+
+      <!-- ===== Resolved ===== -->
+      <section class="view" id="view-resolved" hidden>
+        <div class="page-intro"><div><h2>Resolved</h2><p>Jobs you have finished, for reference.</p></div></div>
+        <div class="report-grid" id="resolvedList"></div>
+      </section>
+
+      <!-- ===== Message Admin ===== -->
+      <section class="view" id="view-messages" hidden>
+        <div class="chat-layout chat-single">
+          <div class="chat" id="officerChat"></div>
+        </div>
+      </section>
+
+    </main>
+  </div>
+</div>
+
+<script src="js/data.js"></script>
+<script src="js/auth.js"></script>
+<script src="js/ui.js"></script>
+<script src="js/officer.js"></script>
+</body>
+</html>

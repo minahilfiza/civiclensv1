@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Citizen Portal - CivicLens</title>
+  <link rel="icon" href="images/logo.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="is-loading">
+<div class="app">
+
+  <!-- ===== Sidebar menu ===== -->
+  <aside class="sidebar" id="sidebar" aria-label="Citizen menu">
+    <a class="brand" href="#dashboard"><img class="brand-logo" src="images/logo.svg" alt="" width="38" height="38"><span class="brand-word">Civic<b>Lens</b></span></a>
+    <div class="nav-caption">Citizen portal</div>
+    <nav class="nav">
+      <a href="#dashboard" data-view="dashboard"><i data-icon="dashboard"></i><span class="nav-label">Dashboard</span></a>
+      <a href="#report" data-view="report"><i data-icon="plus"></i><span class="nav-label">Report an Issue</span></a>
+      <a href="#my-reports" data-view="my-reports"><i data-icon="list"></i><span class="nav-label">My Reports</span><span class="nav-badge" data-badge="my-reports" hidden></span></a>
+      <a href="#community" data-view="community"><i data-icon="globe"></i><span class="nav-label">Community</span></a>
+      <a href="#profile" data-view="profile"><i data-icon="user"></i><span class="nav-label">Profile</span></a>
+    </nav>
+    <div class="sidebar-foot">
+      <div class="user-box"><span class="avatar" data-user-initials></span><div><strong data-user-name></strong><span data-user-sub></span></div></div>
+      <button class="logout" data-logout><i data-icon="logout"></i>Log out</button>
+    </div>
+  </aside>
+  <div class="nav-backdrop" id="navBackdrop"></div>
+
+  <div class="main">
+    <!-- ===== Top bar ===== -->
+    <header class="topbar">
+      <button class="icon-btn" id="menuBtn" aria-label="Open menu"><i data-icon="menu"></i></button>
+      <h1 id="pageTitle">Dashboard</h1>
+      <div class="bell-wrap">
+        <button class="icon-btn" id="bellBtn" aria-label="Notifications" aria-expanded="false"><i data-icon="bell"></i><span class="bell-count" id="bellCount" hidden></span></button>
+        <div class="bell-menu" id="bellMenu" hidden></div>
+      </div>
+      <div class="topbar-user"><span class="avatar" data-user-initials></span><span data-user-name></span></div>
+    </header>
+
+    <main class="content">
+
+      <!-- ===== Dashboard ===== -->
+      <section class="view" id="view-dashboard" hidden>
+        <div class="welcome">
+          <div><h2 id="welcomeTitle">Welcome</h2><p>Spotted something broken in your area? Report it in under a minute.</p></div>
+          <a class="btn btn-primary" href="#report"><i data-icon="plus"></i>Report an issue</a>
+        </div>
+        <div class="stats" id="citizenStats"></div>
+        <div class="grid-main-side">
+          <div class="card">
+            <div class="card-head"><h2>My recent reports</h2><a class="link-btn" href="#my-reports">View all</a></div>
+            <div class="report-list" id="recentReports"></div>
+          </div>
+          <div class="card">
+            <div class="card-head"><h2 id="nearbyTitle">Active in your city</h2><a class="link-btn" href="#community">Open community</a></div>
+            <div class="report-list" id="cityReports"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===== Report an Issue ===== -->
+      <section class="view" id="view-report" data-form-view hidden>
+        <div class="grid-main-side">
+          <form class="card" id="reportForm" novalidate>
+            <div class="card-head"><div><h2>Report an issue</h2><p>Fields marked * are required. A clear photo helps officers find the problem fast.</p></div></div>
+            <div class="form-msg" id="reportMsg" hidden></div>
+            <div class="form-grid">
+              <label class="field full"><span>Title <em>*</em></span>
+                <input id="rTitle" maxlength="80" placeholder="e.g. Large pothole on Murree Road" required>
+                <small>Short and specific. Same photo + same title as an existing report counts as support.</small>
+              </label>
+              <label class="field"><span>Category <em>*</em></span><select id="rCategory" required></select></label>
+              <label class="field"><span>City <em>*</em></span><select id="rCity" required></select></label>
+              <label class="field full"><span>Area / address <em>*</em></span>
+                <input id="rArea" maxlength="100" placeholder="e.g. Satellite Town, Block D, Street 7" required>
+              </label>
+              <label class="field full"><span>Description <em>*</em></span>
+                <textarea id="rDesc" rows="4" maxlength="600" placeholder="What is the problem? Since when? Is it dangerous?" required></textarea>
+                <small><span id="descCount">0</span>/600</small>
+              </label>
+              <div class="field full"><span>Photo <em>*</em></span>
+                <div class="upload" id="uploadBox">
+                  <input type="file" id="rImage" accept="image/*" aria-label="Upload a photo of the issue">
+                  <div class="upload-hint" id="uploadHint"><i data-icon="camera" data-size="30"></i><strong>Click or drag a photo here</strong><span>JPG, PNG or WEBP, up to 10 MB</span></div>
+                  <div class="upload-preview" id="uploadPreview" hidden><img id="previewImg" alt="Preview of your photo"><button type="button" class="btn btn-ghost btn-sm" id="removePhoto">Remove</button></div>
+                </div>
+              </div>
+            </div>
+            <div class="form-actions">
+              <button type="reset" class="btn btn-ghost" id="resetReport">Clear</button>
+              <button type="submit" class="btn btn-primary" id="submitReport"><i data-icon="send"></i>Submit report</button>
+            </div>
+          </form>
+          <div class="card">
+            <div class="card-head"><h2>Tips for a good report</h2></div>
+            <ul class="tag-list">
+              <li><span>Take the photo in daylight, showing the whole problem.</span></li>
+              <li><span>Write a landmark in the area field (school, mosque, chowk).</span></li>
+              <li><span>If the issue is already reported, you can support it in <a href="#community">Community</a>.</span></li>
+              <li><span>You will get a notification when an officer updates your report.</span></li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===== My Reports ===== -->
+      <section class="view" id="view-my-reports" hidden>
+        <div class="page-intro">
+          <div><h2>My reports</h2><p>Follow each report, read officer updates and reply to them.</p></div>
+          <div class="segmented" id="myFilter" role="group" aria-label="Filter by status">
+            <button class="active" data-status="">All</button>
+            <button data-status="Pending">Pending</button>
+            <button data-status="Assigned">Assigned</button>
+            <button data-status="In Progress">In Progress</button>
+            <button data-status="Resolved">Resolved</button>
+            <button data-status="Rejected">Rejected</button>
+          </div>
+        </div>
+        <div id="myReportsList"></div>
+      </section>
+
+      <!-- ===== Community ===== -->
+      <section class="view" id="view-community" hidden>
+        <div class="city-bar">
+          <label for="communityCity"><i data-icon="map"></i>City</label>
+          <select id="communityCity"></select>
+          <div class="city-summary" id="citySummary"></div>
+        </div>
+        <div class="filters">
+          <div class="search"><i data-icon="search" data-size="16"></i><input id="communitySearch" type="search" placeholder="Search title or area" aria-label="Search issues"></div>
+          <select id="communityCategory" aria-label="Filter by category"></select>
+          <select id="communityStatus" aria-label="Filter by status"></select>
+          <select id="communitySort" aria-label="Sort">
+            <option value="newest">Newest first</option>
+            <option value="support">Most supported</option>
+          </select>
+        </div>
+        <p class="result-count" id="communityCount"></p>
+        <div class="report-grid" id="communityGrid"></div>
+      </section>
+
+      <!-- ===== Profile ===== -->
+      <section class="view" id="view-profile" data-form-view hidden>
+        <div class="grid-2">
+          <form class="card" id="profileForm" novalidate>
+            <div class="profile-head"><span class="avatar" data-user-initials></span><div><h2 data-user-name></h2><p class="muted" id="profileJoined"></p></div></div>
+            <div class="form-msg" id="profileMsg" hidden></div>
+            <label class="field"><span>Username</span><input id="pUser" readonly></label>
+            <label class="field"><span>Full name <em>*</em></span><input id="pName" maxlength="50" required></label>
+            <div class="form-grid">
+              <label class="field"><span>Phone <em>*</em></span><input id="pPhone" type="tel" maxlength="15" required></label>
+              <label class="field"><span>City <em>*</em></span><select id="pCity" required></select></label>
+            </div>
+            <label class="field"><span>Email</span><input id="pEmail" type="email"></label>
+            <div class="form-actions"><button class="btn btn-primary" type="submit">Save changes</button></div>
+          </form>
+          <form class="card" id="passwordForm" novalidate>
+            <div class="card-head"><div><h2>Change password</h2><p>Use at least 6 characters with letters and numbers.</p></div></div>
+            <div class="form-msg" id="passwordMsg" hidden></div>
+            <label class="field"><span>Current password</span><input id="pwOld" type="password" autocomplete="current-password" required></label>
+            <label class="field"><span>New password</span><input id="pwNew" type="password" autocomplete="new-password" required></label>
+            <label class="field"><span>Confirm new password</span><input id="pwNew2" type="password" autocomplete="new-password" required></label>
+            <div class="form-actions"><button class="btn btn-dark" type="submit">Update password</button></div>
+          </form>
+        </div>
+      </section>
+
+    </main>
+  </div>
+</div>
+
+<script src="js/data.js"></script>
+<script src="js/auth.js"></script>
+<script src="js/ui.js"></script>
+<script src="js/citizen.js"></script>
+</body>
+</html>

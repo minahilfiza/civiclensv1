@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin Portal - CivicLens</title>
+  <link rel="icon" href="images/logo.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="is-loading">
+<div class="app">
+
+  <!-- ===== Sidebar menu ===== -->
+  <aside class="sidebar" id="sidebar" aria-label="Admin menu">
+    <a class="brand" href="#dashboard"><img class="brand-logo" src="images/logo.svg" alt="" width="38" height="38"><span class="brand-word">Civic<b>Lens</b></span></a>
+    <div class="nav-caption">Overview</div>
+    <nav class="nav">
+      <a href="#dashboard" data-view="dashboard"><i data-icon="dashboard"></i><span class="nav-label">Dashboard</span></a>
+      <a href="#reports" data-view="reports"><i data-icon="list"></i><span class="nav-label">All Reports</span><span class="nav-badge" data-badge="reports" hidden></span></a>
+    </nav>
+    <div class="nav-caption">People</div>
+    <nav class="nav">
+      <a href="#users" data-view="users"><i data-icon="users"></i><span class="nav-label">Users</span></a>
+      <a href="#officers" data-view="officers"><i data-icon="badge"></i><span class="nav-label">Officers</span></a>
+      <a href="#messages" data-view="messages"><i data-icon="chat"></i><span class="nav-label">Messages</span><span class="nav-badge" data-badge="messages" hidden></span></a>
+    </nav>
+    <div class="nav-caption">Settings &amp; data</div>
+    <nav class="nav">
+      <a href="#setup" data-view="setup"><i data-icon="tag"></i><span class="nav-label">Categories &amp; Cities</span></a>
+      <a href="#export" data-view="export"><i data-icon="download"></i><span class="nav-label">Reports Export</span></a>
+    </nav>
+    <div class="sidebar-foot">
+      <div class="user-box"><span class="avatar" data-user-initials></span><div><strong data-user-name></strong><span data-user-sub></span></div></div>
+      <button class="logout" data-logout><i data-icon="logout"></i>Log out</button>
+    </div>
+  </aside>
+  <div class="nav-backdrop" id="navBackdrop"></div>
+
+  <div class="main">
+    <header class="topbar">
+      <button class="icon-btn" id="menuBtn" aria-label="Open menu"><i data-icon="menu"></i></button>
+      <h1 id="pageTitle">Dashboard</h1>
+      <div class="bell-wrap">
+        <button class="icon-btn" id="bellBtn" aria-label="Notifications" aria-expanded="false"><i data-icon="bell"></i><span class="bell-count" id="bellCount" hidden></span></button>
+        <div class="bell-menu" id="bellMenu" hidden></div>
+      </div>
+      <div class="topbar-user"><span class="avatar" data-user-initials></span><span data-user-name></span></div>
+    </header>
+
+    <main class="content">
+
+      <!-- ===== Dashboard ===== -->
+      <section class="view" id="view-dashboard" hidden>
+        <div class="stats stats-6" id="adminStats"></div>
+        <div class="grid-2">
+          <div class="card"><div class="card-head"><div><h2>Reports per city</h2><p>All statuses</p></div></div><div id="chartCity"></div></div>
+          <div class="card"><div class="card-head"><div><h2>Reports per category</h2><p>All statuses</p></div></div><div id="chartCategory"></div></div>
+        </div>
+        <div class="grid-main-side mt">
+          <div class="card">
+            <div class="card-head"><div><h2>Waiting for assignment</h2><p>New reports with status Pending</p></div><a class="link-btn" href="#reports" id="seePending">See all</a></div>
+            <div class="report-list" id="pendingList"></div>
+          </div>
+          <div class="card">
+            <div class="card-head"><h2>Recent activity</h2></div>
+            <ul class="timeline" id="activityList"></ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===== All Reports ===== -->
+      <section class="view" id="view-reports" hidden>
+        <div class="filters">
+          <div class="search"><i data-icon="search" data-size="16"></i><input id="fSearch" type="search" placeholder="Search id, title, area or citizen" aria-label="Search reports"></div>
+          <select id="fCity" aria-label="Filter by city"></select>
+          <select id="fCategory" aria-label="Filter by category"></select>
+          <select id="fStatus" aria-label="Filter by status"></select>
+          <select id="fOfficer" aria-label="Filter by officer"></select>
+          <button class="btn btn-ghost" id="fClear">Clear</button>
+          <button class="btn btn-dark" id="exportFiltered"><i data-icon="download" data-size="16"></i>Export CSV</button>
+        </div>
+        <p class="result-count" id="reportsCount"></p>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Photo</th><th>Report</th><th>City</th><th>Category</th><th>Status</th><th class="num">Supp.</th><th>Officer</th><th>Date</th><th></th></tr></thead>
+            <tbody id="reportsBody"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- ===== Users (citizens) ===== -->
+      <section class="view" id="view-users" hidden>
+        <div class="filters">
+          <div class="search"><i data-icon="search" data-size="16"></i><input id="uSearch" type="search" placeholder="Search name, username or phone" aria-label="Search citizens"></div>
+          <select id="uCity" aria-label="Filter by city"></select>
+        </div>
+        <p class="result-count" id="usersCount"></p>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Citizen</th><th>City</th><th>Phone</th><th class="num">Reports</th><th>Joined</th><th>Status</th><th></th></tr></thead>
+            <tbody id="usersBody"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- ===== Officers ===== -->
+      <section class="view" id="view-officers" hidden>
+        <div class="page-intro">
+          <div><h2>Officers</h2><p>Each officer handles one department in one city. Reports can only be assigned to a matching officer.</p></div>
+          <button class="btn btn-primary" id="addOfficer"><i data-icon="plus"></i>Add officer</button>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Officer</th><th>Department</th><th>City</th><th>Workload</th><th>Contact</th><th></th></tr></thead>
+            <tbody id="officersBody"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- ===== Categories & Cities ===== -->
+      <section class="view" id="view-setup" hidden>
+        <div class="grid-2">
+          <div class="card">
+            <div class="card-head"><div><h2>Categories</h2><p>Each category is handled by one department.</p></div></div>
+            <ul class="tag-list" id="categoryList"></ul>
+            <form class="inline-form" id="categoryForm" novalidate>
+              <input id="newCategory" maxlength="40" placeholder="New category name" aria-label="New category name">
+              <select id="newCategoryDept" aria-label="Department"></select>
+              <button class="btn btn-primary" type="submit"><i data-icon="plus" data-size="16"></i>Add</button>
+            </form>
+          </div>
+          <div class="card">
+            <div class="card-head"><div><h2>Cities</h2><p>Cities where citizens can report issues.</p></div></div>
+            <ul class="tag-list" id="cityList"></ul>
+            <form class="inline-form" id="cityForm" novalidate>
+              <input id="newCity" maxlength="40" placeholder="New city name" aria-label="New city name">
+              <button class="btn btn-primary" type="submit"><i data-icon="plus" data-size="16"></i>Add</button>
+            </form>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===== Messages ===== -->
+      <section class="view" id="view-messages" hidden>
+        <div class="chat-layout">
+          <div class="chat-list" id="threadList" aria-label="Officers"></div>
+          <div class="chat" id="chatPanel"></div>
+        </div>
+      </section>
+
+      <!-- ===== Reports Export ===== -->
+      <section class="view" id="view-export" data-form-view hidden>
+        <div class="grid-main-side">
+          <div class="card">
+            <div class="card-head"><div><h2>Download reports as CSV</h2><p>Opens in Excel or Google Sheets. Choose what to include.</p></div></div>
+            <div class="form-grid">
+              <label class="field"><span>City</span><select id="eCity"></select></label>
+              <label class="field"><span>Status</span><select id="eStatus"></select></label>
+              <label class="field"><span>Category</span><select id="eCategory"></select></label>
+              <label class="field"><span>Reported in</span>
+                <select id="eRange"><option value="">All time</option><option value="7">Last 7 days</option><option value="30">Last 30 days</option><option value="90">Last 90 days</option></select>
+              </label>
+            </div>
+            <div class="form-msg info" id="exportInfo"></div>
+            <div class="form-actions"><button class="btn btn-primary" id="exportBtn"><i data-icon="download"></i>Download CSV</button></div>
+          </div>
+          <div class="card">
+            <div class="card-head"><h2>Columns in the file</h2></div>
+            <p class="muted small">ID, Title, Category, City, Area, Status, Supporters, Reported By, Citizen Phone, Assigned Officer, Department, Created, Last Updated, Reject Reason, Description, Comments</p>
+          </div>
+        </div>
+      </section>
+
+    </main>
+  </div>
+</div>
+
+<script src="js/data.js"></script>
+<script src="js/auth.js"></script>
+<script src="js/ui.js"></script>
+<script src="js/admin.js"></script>
+</body>
+</html>
